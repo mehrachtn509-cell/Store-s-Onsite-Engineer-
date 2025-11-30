@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Store Engineer Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+    }
+    label, input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2> Store's Onsite Engineer Name</h2>
+
+  <label for="storeCode">Enter Store Code :</label>
+  <input type="text" id="storeCode" placeholder="eg: P***" />
+
+  <button onclick="findEngineer()">Engineer Name</button>
+
+  <div id="result"></div>
+
+  <script>
+    const storeEngineers = {
+      "P007": "Satya Prakash",
+      "P008": "MoolChandra Mishra",
+      "P020": "Shashank Sharma",
+      "P023": "Mohd Naved",
+      "P025": "Navswaroop Sharma",
+      "P038": "Ajit Kumar",
+      "P045": "Dharam Prakash",
+      "P054": "Vishal Faujdar",
+      "P089": "Subham Tiwari",
+      "P108": "Ajit Kumar",
+      "P114": "MoolChandra Mishra",
+      "P116": "Surendra Faujdar",
+      "P117": "Pankaj Dubey",
+      "P118": "Abhishek Rana",
+      "P120": "Shashank Sharma",
+      "P131": "Saurabh Yadav",
+      "P132": "Puneet Sharma",
+      "P139": "Navswaroop Sharma",
+      "P153": "Amarjit Saini",
+      "P154": "Abhishek Rana",
+      "P173": "Dinesh Godara",
+      "P174": "Amarjit Saini",
+      "P177": "Navswaroop Sharma",
+      "P181": "Aniket Thankur",
+      "P182": "Abhishek Rana",
+      "P183": "Mohd Naved",
+      "P192": "Aniket Thankur",
+      "P204": "Aniket Thankur",
+      "P205": "Dinesh Godara",
+      "P219": "Santosh Rawat",
+      "P220": "Anish Kumar",
+      "P221": "Satya Prakash",
+      "P229": "Satya Prakash",
+      "P236": "Vinod",
+      "P248": "Vinod",
+      "P250": "Subham Tiwari",
+      "P256": "Amarjit Saini",
+      "P257": "Ajit Kumar",
+      "P260": "Puneet Sharma",
+      "P293": "Dinesh Godara",
+      "P294": "Vinod",
+      "P296": "Vishal Faujdar",
+      "P297": "Saurabh Yadav",
+      "P300": "Chetan Kumar",
+      "P301": "Chetan Kumar",
+      "P306": "Subham Tiwari",
+      "P327": "Amarjit Saini",
+      "P330": "Dharam Prakash",
+      "P335": "Mohd Naved",
+      "P344": "Chetan Kumar",
+      "P345": "Shashank Sharma",
+      "P346": "Puneet Sharma",
+      "P348": "Chetan Kumar",
+      "P349": "Pankaj Dubey",
+      "P350": "Chetan Kumar",
+      "P362": "Ravinder",
+      "P383": "Vishal Faujdar",
+      "P385": "Shashank Sharma",
+      "P386": "Adil",
+      "P391": "Aniket Thankur",
+      "P392": "Mohd Naved",
+      "P404": "MoolChandra Mishra",
+      "P405": "Puneet Sharma",
+      "P406": "Amarjit Saini",
+      "P407": "Navswaroop Sharma",
+      "P408": "Ravinder",
+      "P414": "Adil",
+      "P418": "Ravinder",
+      "P434": "Santosh Rawat",
+      "P451": "Adil",
+      "P455": "Santosh Rawat",
+      "P458": "Vinod",
+      "P475": "Shashank Sharma",
+      "P481": "Vishal Faujdar",
+      "P483": "Ajit Kumar",
+      "P503": "Puneet Sharma",
+      "P511": "Satya Prakash",
+      "P522": "Dinesh Godara",
+      "P543": "Dharam Prakash",
+      "P545": "Santosh Rawat",
+      "P551": "Vinod",
+      "P600": "Santosh Rawat",
+      "P601": "Dharam Prakash",
+      "P607": "Dharam Prakash",
+      "P619": "Pankaj Dubey",
+      "P620": "Vishal Faujdar",
+      "P627": "Ravinder",
+      "P628": "Ravinder",
+      "P631": "Anish Kumar",
+      "P643": "Vishal Faujdar",
+      "P655": "Dinesh Godara",
+      "P671": "Satya Prakash",
+      "P672": "Pankaj Dubey",
+      "P673": "Navswaroop Sharma",
+      "P689": "Saurabh Yadav",
+      "P741": "Anish Kumar",
+      "P752": "Shashank Sharma",
+      "P758": "Navswaroop Sharma"
+    };
+
+    function findEngineer() {
+      const input = document.getElementById("storeCode").value.trim().toUpperCase();
+      const resultDiv = document.getElementById("result");
+
+      if (!input) {
+        resultDiv.textContent = "Please enter store code.";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      if (storeEngineers[input]) {
+        resultDiv.textContent = "Engineer Name: " + storeEngineers[input];
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = "This store is not in North Zone !";
+        resultDiv.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
